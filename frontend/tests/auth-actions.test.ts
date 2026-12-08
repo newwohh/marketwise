@@ -1,13 +1,49 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({ client: vi.fn(), identity: vi.fn(), revalidate: vi.fn(), redirect: vi.fn((url: string) => { throw new Error(`REDIRECT:${url}`); }) }));
 vi.mock("../src/lib/supabase-server", () => ({ createServerSupabase: mocks.client }));
 vi.mock("../src/lib/auth", () => ({ getAuthenticatedUser: mocks.identity }));
 vi.mock("next/cache", () => ({ revalidatePath: mocks.revalidate }));
 vi.mock("next/navigation", () => ({ redirect: mocks.redirect }));
-import { requestPasswordReset, signIn, signUp, updatePassword, updateProfile } from "../src/app/account/actions";
+import { requestPasswordReset, signIn, signInWithGoogle, signUp, updatePassword, updateProfile } from "../src/app/account/actions";
 const previous = { ok: false, message: "" };
 function form(values: Record<string, string>) { const data = new FormData(); Object.entries(values).forEach(([key, value]) => data.set(key, value)); return data; }
 beforeEach(() => { vi.clearAllMocks(); mocks.client.mockResolvedValue(null); mocks.identity.mockResolvedValue({ user: null, supabase: null }); });
+afterEach(() => vi.unstubAllEnvs());
+describe("Google sign-in", () => {
+  it("keeps OAuth disabled until explicitly enabled", async () => {
+    vi.stubEnv("GOOGLE_SIGN_IN_ENABLED", "false");
+    expect(await signInWithGoogle(previous)).toMatchObject({ ok: false });
+    expect(mocks.client).not.toHaveBeenCalled();
+  });
+
+  it("starts Google OAuth using the configured callback", async () => {
+    vi.stubEnv("GOOGLE_SIGN_IN_ENABLED", "true");
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://marketwise.example");
+    const url = "https://project.supabase.co/auth/v1/authorize?provider=google";
+    const signInWithOAuth = vi.fn().mockResolvedValue({ data: { url }, error: null });
+    mocks.client.mockResolvedValue({ auth: { signInWithOAuth } });
+
+    await expect(signInWithGoogle(previous)).rejects.toThrow(`REDIRECT:${url}`);
+    expect(signInWithOAuth).toHaveBeenCalledWith({
+      provider: "google",
+      options: {
+        redirectTo: "https://marketwise.example/auth/callback?flow=google",
+        skipBrowserRedirect: true,
+      },
+    });
+  });
+
+  it("keeps provider errors out of the form feedback and does not redirect", async () => {
+    vi.stubEnv("GOOGLE_SIGN_IN_ENABLED", "true");
+    const signInWithOAuth = vi.fn().mockResolvedValue({ error: { message: "provider internal detail" } });
+    mocks.client.mockResolvedValue({ auth: { signInWithOAuth } });
+
+    const result = await signInWithGoogle(previous);
+    expect(result.ok).toBe(false);
+    expect(result.message).not.toContain("provider internal detail");
+    expect(mocks.redirect).not.toHaveBeenCalled();
+  });
+});
 describe("account server actions", () => {
   it("never attempts a provider request for invalid sign-up inputs", async () => {
     const result = await signUp(previous, form({ email: "bad", password: "short", displayName: "Name" }));

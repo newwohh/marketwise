@@ -5,11 +5,33 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getAuthenticatedUser } from "@/lib/auth";
 import { createServerSupabase } from "@/lib/supabase-server";
-import { authSiteUrl } from "@/lib/supabase-config";
+import { authSiteUrl, googleSignInEnabled } from "@/lib/supabase-config";
 import { displayNameInput, emailInput, passwordInput, signinInput, signupInput } from "@/lib/auth-inputs";
 export type AuthState = { ok: boolean; message: string };
 const unavailable: AuthState = { ok: false, message: "Account services are not connected yet. The public workspace is still available." };
 const failed = (message: string): AuthState => ({ ok: false, message });
+export async function signInWithGoogle(_previous: AuthState): Promise<AuthState> {
+  if (!googleSignInEnabled()) return failed("Google sign-in is not enabled.");
+  const supabase = await createServerSupabase();
+  if (!supabase) return unavailable;
+
+  const failure = failed("Google sign-in could not start. Please try again or sign in with email.");
+  let authorizationUrl: string;
+  try {
+    const { data, error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: `${authSiteUrl()}/auth/callback?flow=google`,
+        skipBrowserRedirect: true,
+      },
+    });
+    if (error || !data.url) return failure;
+    authorizationUrl = data.url;
+  } catch {
+    return failure;
+  }
+  redirect(authorizationUrl);
+}
 export async function signIn(_previous: AuthState, form: FormData): Promise<AuthState> {
   const parsed = signinInput.safeParse({ email: form.get("email"), password: form.get("password") });
   if (!parsed.success) return failed("Enter a valid email and password.");

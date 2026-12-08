@@ -4,6 +4,17 @@ vi.mock("../src/lib/supabase-server", () => ({ createServerSupabase: state.clien
 import { GET } from "../src/app/auth/callback/route";
 beforeEach(() => { vi.clearAllMocks(); state.client.mockResolvedValue(null); });
 describe("confirmation and recovery callback", () => {
+  it("exchanges the Google login code and redirects to the account", async () => {
+    const exchangeCodeForSession = vi.fn().mockResolvedValue({ error: null });
+    state.client.mockResolvedValue({ auth: { exchangeCodeForSession } });
+    const response = await GET(new Request("https://marketwise.example/auth/callback?flow=google&code=provider-code"));
+    expect(exchangeCodeForSession).toHaveBeenCalledWith("provider-code");
+    expect(response.headers.get("location")).toBe("https://marketwise.example/account");
+  });
+  it("shows a generic Google sign-in notice on cancelled consent", async () => {
+    const response = await GET(new Request("https://marketwise.example/auth/callback?flow=google&error=access_denied"));
+    expect(response.headers.get("location")).toBe("https://marketwise.example/account?notice=google-signin-failed");
+  });
   it("does not create a success session without configured services", async () => {
     const response = await GET(new Request("https://marketwise.example/auth/callback?code=code"));
     expect(response.headers.get("location")).toBe("https://marketwise.example/account?notice=confirmation");

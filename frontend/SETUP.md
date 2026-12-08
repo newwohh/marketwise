@@ -42,6 +42,28 @@ password hashes are not automatically imported. A migration needs a deliberate
 user-ID mapping and a provider-supported import or password-reset invitation;
 never copy plaintext passwords or browser session tokens.
 
+### Google sign-in
+
+The Google button is hidden until you enable it. Configure the existing
+Supabase project when the Google credentials are ready.
+
+1. In Google Cloud, configure the OAuth consent screen and create a **Web
+   application** OAuth client. Under **Authorized redirect URIs**, add the
+   callback shown in Supabase's Google provider settings. For a hosted project
+   it usually looks like `https://<project-ref>.supabase.co/auth/v1/callback`.
+2. In Supabase **Authentication → Sign In / Providers → Google**, enable Google
+   and save the OAuth client ID and secret. Store the credentials there.
+3. In Supabase **Authentication → URL Configuration**, add
+   `https://marketwise.bynevin.dev/auth/callback?flow=google` to Redirect URLs.
+   For local development, also add
+   `http://localhost:3000/auth/callback?flow=google` to the development project.
+   Start sign-in on the same origin as `NEXT_PUBLIC_SITE_URL` so the browser
+   retains the PKCE cookie for the callback.
+4. Set `GOOGLE_SIGN_IN_ENABLED=true` in Vercel or in local `.env.local` and
+   redeploy or restart. From `/account`, confirm **Continue with Google**
+   returns a signed-in user to the account page. Test cancelling consent and
+   signing out as well.
+
 ## 3. Stripe test-mode subscriptions
 
 Follow `BILLING_SETUP.md`. Start in test mode. Create the intended recurring

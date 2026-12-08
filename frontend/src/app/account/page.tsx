@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { getAuthenticatedUser } from "@/lib/auth";
 import { authNotice } from "@/lib/auth-inputs";
+import { googleSignInEnabled } from "@/lib/supabase-config";
 import { AuthForms, ProfileForm } from "@/components/auth-forms";
 import { signOut } from "./actions";
 import { BillingPanel } from "@/components/billing-panel";
@@ -11,7 +12,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
   const { notice } = await searchParams;
   const { user, supabase } = await getAuthenticatedUser();
   if (!supabase) return <div className="section-pad editorial-page"><span className="eyebrow">YOUR PERSONAL WORKSPACE</span><h1>A space for you.<br /><em>Being connected.</em></h1><p className="editorial-lead">Account services are not connected in this environment yet. Your browser watchlist and notebook still work on this device.</p><div className="account-panel"><h2>Keep exploring.</h2><p>The account flows are ready to connect after service setup. Existing accounts from the previous app have not been migrated.</p><div className="account-actions"><Link href="/markets" className="button small">Open markets ↗</Link><Link href="/blogs#notebook" className="button outline small">Your notebook ↗</Link></div></div></div>;
-  if (!user) return <div className="section-pad auth-layout"><div className="auth-intro"><span className="eyebrow">YOUR OWN POINT OF VIEW</span><h1>A space<br />for <em>you.</em></h1><p>Sign in to your personal workspace, save your research, and manage your account.</p><span className="auth-star" aria-hidden="true">✳</span></div><AuthForms notice={authNotice(notice)} /></div>;
+  if (!user) return <div className="section-pad auth-layout"><div className="auth-intro"><span className="eyebrow">YOUR OWN POINT OF VIEW</span><h1>A space<br />for <em>you.</em></h1><p>Sign in to your personal workspace, save your research, and manage your account.</p><span className="auth-star" aria-hidden="true">✳</span></div><AuthForms notice={authNotice(notice)} googleEnabled={googleSignInEnabled()} /></div>;
   const { data: profile, error } = await supabase.from("profiles").select("display_name").eq("id", user.id).maybeSingle();
   const metadataName = user.user_metadata?.display_name;
   const displayName = profile?.display_name || (typeof metadataName === "string" && metadataName.trim() ? metadataName.trim().slice(0, 80) : "Marketwise member");

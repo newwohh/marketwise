@@ -13,3 +13,7 @@ export function authSiteUrl() {
   try { return new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://marketwise.bynevin.dev").origin; }
   catch { return "https://marketwise.bynevin.dev"; }
 }
+
+export function googleSignInEnabled() {
+  return process.env.GOOGLE_SIGN_IN_ENABLED === "true";
+}

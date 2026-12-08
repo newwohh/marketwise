@@ -2,12 +2,23 @@
 // Password forms submit through server actions and never store passwords locally.
 import { useActionState, useState } from "react";
 import Link from "next/link";
-import { signIn, signUp, requestPasswordReset, resendConfirmation, updatePassword, updateProfile, type AuthState } from "@/app/account/actions";
+import { signIn, signInWithGoogle, signUp, requestPasswordReset, resendConfirmation, updatePassword, updateProfile, type AuthState } from "@/app/account/actions";
 const initial: AuthState = { ok: false, message: "" };
 function Feedback({ state }: { state: AuthState }) { return state.message ? <p className={`form-message ${state.ok ? "" : "error"}`} role="status">{state.message}</p> : null; }
-export function AuthForms({ notice }: { notice?: string | null }) {
+export function AuthForms({ notice, googleEnabled }: { notice?: string | null; googleEnabled: boolean }) {
   const [mode, setMode] = useState<"signin" | "signup" | "reset" | "confirm">("signin");
-  return <section className="auth-panel"><div className="basis-tabs" role="group" aria-label="Account action"><button className={mode === "signin" ? "active" : ""} onClick={() => setMode("signin")}>Sign in</button><button className={mode === "signup" ? "active" : ""} onClick={() => setMode("signup")}>Create account</button></div>{notice && <p className="form-message" role="status">{notice}</p>}{mode === "reset" ? <ResetForm /> : mode === "confirm" ? <ConfirmationForm /> : mode === "signup" ? <SignupForm /> : <SigninForm />}<div className="auth-links" style={{ flexWrap: "wrap" }}><button className="text-link" onClick={() => setMode(mode === "reset" ? "signin" : "reset")}>{mode === "reset" ? "Back to sign in" : "Forgot your password?"}</button><button className="text-link" onClick={() => setMode("confirm")}>Resend confirmation</button><Link href="/user_protection">Privacy & security ↗</Link></div></section>;
+  return <section className="auth-panel"><div className="basis-tabs" role="group" aria-label="Account action"><button className={mode === "signin" ? "active" : ""} onClick={() => setMode("signin")}>Sign in</button><button className={mode === "signup" ? "active" : ""} onClick={() => setMode("signup")}>Create account</button></div>{notice && <p className="form-message" role="status">{notice}</p>}{mode === "reset" ? <ResetForm /> : mode === "confirm" ? <ConfirmationForm /> : mode === "signup" ? <SignupForm /> : <SigninForm />}{googleEnabled && (mode === "signin" || mode === "signup") && <GoogleSigninForm />}<div className="auth-links" style={{ flexWrap: "wrap" }}><button className="text-link" onClick={() => setMode(mode === "reset" ? "signin" : "reset")}>{mode === "reset" ? "Back to sign in" : "Forgot your password?"}</button><button className="text-link" onClick={() => setMode("confirm")}>Resend confirmation</button><Link href="/user_protection">Privacy & security ↗</Link></div></section>;
+}
+function GoogleSigninForm() {
+  const [state, action, pending] = useActionState(signInWithGoogle, initial);
+  return (
+    <form action={action} className="auth-form">
+      <button className="button outline" disabled={pending}>
+        {pending ? "Connecting to Google…" : "Continue with Google"}
+      </button>
+      <Feedback state={state} />
+    </form>
+  );
 }
 function SigninForm() {
   const [state, action, pending] = useActionState(signIn, initial);
