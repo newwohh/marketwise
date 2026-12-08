@@ -1,20 +1,39 @@
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight, Check, ChartNoAxesCombined, Bookmark, SlidersHorizontal } from "lucide-react";
 import { demoQuotes } from "@/lib/demo";
+import { marketGuides } from "@/lib/market-guides";
 import { PriceTicker } from "@/components/price-ticker";
 import { Chart } from "@/components/chart";
 
 export default function Home() {
   return <>
     <section className="hero section-pad" aria-labelledby="hero-title">
-      <h1 id="hero-title" className="hero-title">A clearer view.<br />A wiser move.</h1>
-      <p className="hero-description">
-        Follow markets, build your watchlist, and explore investment scenarios.
-      </p>
-      <div className="hero-actions">
-        <Link href="/markets" className="button">Explore markets <ArrowUpRight size={19} /></Link>
-        <Link href="/simulator" className="button outline">Try the simulator <ArrowRight size={17} /></Link>
+      <div>
+        <h1 id="hero-title" className="hero-title">
+          <span>A clearer view.</span>{" "}
+          <span>A wiser move.</span>
+        </h1>
+        <p className="hero-description">
+          Follow markets, build your watchlist, and explore investment scenarios.
+        </p>
+        <div className="hero-actions">
+          <Link href="/markets" className="button">Explore markets <ArrowUpRight size={19} /></Link>
+          <Link href="/simulator" className="button outline">Try the simulator <ArrowRight size={17} /></Link>
+        </div>
       </div>
+      <aside className="hero-guides" aria-labelledby="hero-guides-title">
+        <h2 id="hero-guides-title">Start with a guide</h2>
+        <ul>
+          {marketGuides.slice(0, 3).map(({ slug, title, minutes }) => (
+            <li key={slug}>
+              <Link href={`/learn/${slug}`}>
+                <span>{title}<small>{minutes} min read</small></span>
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </aside>
     </section>
     <PriceTicker />
     <section className="intro-section section-pad" id="perspective"><div className="section-kicker"><span className="eyebrow">BUILT FOR YOUR BIG PICTURE</span><span className="mono">[ 01 — 03 ]</span></div><div className="intro-title"><h2>The market moves fast.<br /><span>Find your perspective.</span></h2><p>Go from scattered tabs to a clearer understanding. Follow what matters, explore the possibilities, and build confidence in your own decisions.</p></div>
