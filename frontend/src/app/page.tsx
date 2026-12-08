@@ -4,13 +4,23 @@ import { ArrowDown, ArrowUpRight, ArrowRight, Check, ChartNoAxesCombined, Bookma
 import { demoQuotes } from "@/lib/demo";
 import { PriceTicker } from "@/components/price-ticker";
 import { Chart } from "@/components/chart";
-import { HeroMotion } from "@/components/hero-motion";
 
 export default function Home() {
   return <>
     <section className="hero grid-surface">
       <div className="hero-meta"><span className="eyebrow"><span className="status-dot" /> A NEW PERSPECTIVE ON THE MARKETS</span><span className="mono">INDEPENDENT THINKING. INFORMED DECISIONS.</span></div>
-      <HeroMotion />
+      <div className="hero-sculpture" aria-hidden="true">
+        <div className="hero-sculpture-glow" />
+        <div className="orbit-art">
+          <div className="orbit-halo" />
+          <div className="orbit-core" />
+          <div className="orbit-ring ring-one" />
+          <div className="orbit-ring ring-two" />
+          <div className="orbit-ring ring-three" />
+        </div>
+        <span className="sculpture-cross sculpture-cross-one">+</span>
+        <span className="sculpture-cross sculpture-cross-two">+</span>
+      </div>
       <h1 className="hero-title"><span>A clearer view.</span><span className="hero-second">A wiser <em>move.</em></span></h1>
       <div className="hero-bottom"><div className="hero-actions"><Link href="/markets" className="button">Explore markets <ArrowUpRight size={19} /></Link><Link href="/simulator" className="text-link">Try the simulator <ArrowRight size={17} /></Link></div><p>Less noise. More perspective.<br />Your markets, watchlists, and next big idea.<br />All in one thoughtful space.</p><a href="#perspective" className="scroll-link" aria-label="Scroll to discover Marketwise"><ArrowDown size={20} /></a></div>
       <div className="hero-index mono"><span>01 / PERSPECTIVE</span><span>CRYPTO · STOCKS · CURRENCIES</span></div>
