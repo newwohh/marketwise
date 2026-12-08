@@ -1,29 +1,20 @@
-// Original Marketwise marketing page, using the North reference's editorial scale and lilac/charcoal palette.
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, ArrowRight, Check, ChartNoAxesCombined, Bookmark, SlidersHorizontal } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Check, ChartNoAxesCombined, Bookmark, SlidersHorizontal } from "lucide-react";
 import { demoQuotes } from "@/lib/demo";
 import { PriceTicker } from "@/components/price-ticker";
 import { Chart } from "@/components/chart";
 
 export default function Home() {
   return <>
-    <section className="hero grid-surface">
-      <div className="hero-meta"><span className="eyebrow"><span className="status-dot" /> A NEW PERSPECTIVE ON THE MARKETS</span><span className="mono">INDEPENDENT THINKING. INFORMED DECISIONS.</span></div>
-      <div className="hero-sculpture" aria-hidden="true">
-        <div className="hero-sculpture-glow" />
-        <div className="orbit-art">
-          <div className="orbit-halo" />
-          <div className="orbit-core" />
-          <div className="orbit-ring ring-one" />
-          <div className="orbit-ring ring-two" />
-          <div className="orbit-ring ring-three" />
-        </div>
-        <span className="sculpture-cross sculpture-cross-one">+</span>
-        <span className="sculpture-cross sculpture-cross-two">+</span>
+    <section className="hero section-pad" aria-labelledby="hero-title">
+      <h1 id="hero-title" className="hero-title">A clearer view.<br />A wiser move.</h1>
+      <p className="hero-description">
+        Follow markets, build your watchlist, and explore investment scenarios.
+      </p>
+      <div className="hero-actions">
+        <Link href="/markets" className="button">Explore markets <ArrowUpRight size={19} /></Link>
+        <Link href="/simulator" className="button outline">Try the simulator <ArrowRight size={17} /></Link>
       </div>
-      <h1 className="hero-title"><span>A clearer view.</span><span className="hero-second">A wiser <em>move.</em></span></h1>
-      <div className="hero-bottom"><div className="hero-actions"><Link href="/markets" className="button">Explore markets <ArrowUpRight size={19} /></Link><Link href="/simulator" className="text-link">Try the simulator <ArrowRight size={17} /></Link></div><p>Less noise. More perspective.<br />Your markets, watchlists, and next big idea.<br />All in one thoughtful space.</p><a href="#perspective" className="scroll-link" aria-label="Scroll to discover Marketwise"><ArrowDown size={20} /></a></div>
-      <div className="hero-index mono"><span>01 / PERSPECTIVE</span><span>CRYPTO · STOCKS · CURRENCIES</span></div>
     </section>
     <PriceTicker />
     <section className="intro-section section-pad" id="perspective"><div className="section-kicker"><span className="eyebrow">BUILT FOR YOUR BIG PICTURE</span><span className="mono">[ 01 — 03 ]</span></div><div className="intro-title"><h2>The market moves fast.<br /><span>Find your perspective.</span></h2><p>Go from scattered tabs to a clearer understanding. Follow what matters, explore the possibilities, and build confidence in your own decisions.</p></div>

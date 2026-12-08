@@ -28,7 +28,7 @@ main p {
 .market-tabs button, .view-tabs button, .stock-research .market-tabs button,
 .billing-switch button, .basis-tabs > button, .scenario-buttons button,
 .suggested-questions button, .read-aloud .button,
-.hero-actions .button, .hero-actions .text-link, .page-heading > .button,
+.page-heading > .button,
 .price-card > .button, .notebook-editor .button, .notebook .panel-title > .button,
 .workspace .section-kicker > a, .stock-reference-table .text-link, .table-footer > .text-link {
   font-size: 0.9375rem;
@@ -50,7 +50,7 @@ input, select, textarea,
   font-size: 1rem;
 }
 
-.auth-links, .hero-actions, .section-kicker, .table-footer,
+.auth-links, .section-kicker, .table-footer,
 .market-toolbar, .panel-title, .preview-chart-head {
   flex-wrap: wrap;
 }
@@ -62,7 +62,7 @@ main button:focus-visible, main :is(input, select, textarea, summary):focus-visi
 }
 
 /* Articles, cards and explanatory pages */
-.page-heading p, .intro-title > p, .hero-bottom p, .feature-card p,
+.page-heading p, .intro-title > p, .feature-card p,
 .article-card p, .blog-reading-card p, .explore-grid p, .growth-pillars p,
 .auth-intro > p, .auth-panel > p, .account-panel p, .price-card > p,
 .price-card ul, .empty-state p, .simulator-inputs > p, .simulator-result > .muted,
@@ -146,7 +146,6 @@ main button:focus-visible, main :is(input, select, textarea, summary):focus-visi
 
 .market-table th, .asset-button small, .ticker-caption,
 .data-badge, .tag, .eyebrow,
-.hero-meta > .eyebrow, .hero-meta > .mono, .hero-index,
 .section-kicker .eyebrow, .section-kicker > .mono,
 .article-page > .eyebrow, .article-card > .eyebrow, .blog-reading-card > .eyebrow,
 .auth-intro .eyebrow, .workspace .section-kicker .eyebrow, .workspace-banner .eyebrow,
@@ -182,11 +181,7 @@ main button:focus-visible, main :is(input, select, textarea, summary):focus-visi
 }
 
 @media (max-width: 520px) {
-  .hero-actions .button, .hero-actions .text-link {
-    min-height: 44px;
-  }
-
-  .hero-index > span:last-child, .preview-stats span, .preview-stats small,
+  .preview-stats span, .preview-stats small,
   .preview-chart-head, .preview-chart-head small, .preview-caption {
     font-size: 0.75rem;
   }
@@ -199,11 +194,4 @@ main button:focus-visible, main :is(input, select, textarea, summary):focus-visi
     display: none;
   }
 
-  .hero-index {
-    gap: 0.75rem;
-  }
-
-  .hero-index > span:last-child {
-    text-align: right;
-  }
 }

@@ -1,7 +1,7 @@
 # Marketwise repository guide
 
 This branch is the independent Next.js/TypeScript rebuild of the original React
-frontend. Preserve its monochrome palette and static landing page artwork. Use
+frontend. Preserve its monochrome palette and plain landing page hero. Use
 signs or line styles to distinguish gains and losses.
 
 ## Commands
@@ -16,7 +16,7 @@ signs or line styles to distinguish gains and losses.
 
 - `src/lib/markets.ts`: fixed upstream provider adapters and explicit demo fallbacks.
 - `src/lib/model.ts`: validated financial calculations and quote contracts.
-- `src/app/page.tsx`: keep the landing page hero artwork static.
+- `src/app/page.tsx`: keep the landing page hero readable on a solid background.
 - `src/lib/auth.ts`, Supabase helpers and `src/app/auth/`: validated account identity.
 - Account identity must come from server-validated authentication, never a client user ID.
 - Content/watchlist APIs must enforce ownership and keep database RLS enabled.
