@@ -1,0 +1,209 @@
+/* Keep supporting labels legible and give long-form copy a comfortable measure. */
+:root {
+  --text: #ededed;
+  --muted: #b8b8b8;
+}
+
+body {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+main h1, main h2, main h3 {
+  overflow-wrap: anywhere;
+  letter-spacing: -0.035em;
+}
+
+main p, main dd, main li {
+  overflow-wrap: anywhere;
+}
+
+main p {
+  line-height: 1.7;
+}
+
+/* Navigation and forms */
+.nav, .footer-top > p, .footer-top > .footer-links,
+.button, .button.small, .text-link, .feature-link,
+.market-tabs button, .view-tabs button, .stock-research .market-tabs button,
+.billing-switch button, .basis-tabs > button, .scenario-buttons button,
+.suggested-questions button, .read-aloud .button,
+.hero-actions .button, .hero-actions .text-link, .page-heading > .button,
+.price-card > .button, .notebook-editor .button, .notebook .panel-title > .button,
+.workspace .section-kicker > a, .stock-reference-table .text-link, .table-footer > .text-link {
+  font-size: 0.9375rem;
+}
+
+.button, .icon-button, .market-tabs button, .view-tabs button {
+  min-height: 44px;
+}
+
+.auth-form label, .form-grid label, .asset-unit-inputs > label,
+.notebook-editor > label, .sort-control, .auth-links {
+  font-size: 0.9375rem;
+}
+
+input, select, textarea,
+.auth-form input, .number-input input, .search-field input, .sort-control select,
+.asset-unit-inputs > input, .asset-unit-inputs > select,
+.notebook-editor > input, .notebook-editor > textarea, .help-input input {
+  font-size: 1rem;
+}
+
+.auth-links, .hero-actions, .section-kicker, .table-footer,
+.market-toolbar, .panel-title, .preview-chart-head {
+  flex-wrap: wrap;
+}
+
+.site-header a:focus-visible, main a:focus-visible,
+main button:focus-visible, main :is(input, select, textarea, summary):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Articles, cards and explanatory pages */
+.page-heading p, .intro-title > p, .hero-bottom p, .feature-card p,
+.article-card p, .blog-reading-card p, .explore-grid p, .growth-pillars p,
+.auth-intro > p, .auth-panel > p, .account-panel p, .price-card > p,
+.price-card ul, .empty-state p, .simulator-inputs > p, .simulator-result > .muted,
+.market-extras > p:not(.eyebrow), .help-message p, .faq-list details > p,
+.manifesto-bottom ul {
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.page-heading p, .growth-pillars p, .faq-list details > p,
+.market-extras > p:not(.eyebrow) {
+  max-width: 65ch;
+}
+
+.article-page, .editorial-page {
+  box-sizing: content-box;
+  max-width: 68ch;
+}
+
+.article-page h1, .editorial-page h1 {
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  line-height: 1.12;
+  margin-block: 0.6em 0.45em;
+  text-wrap: balance;
+}
+
+.article-page > .eyebrow {
+  margin-top: 2rem;
+}
+
+.article-subtitle, .editorial-lead {
+  font-size: 1.1875rem;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-block: 0 1.75rem;
+}
+
+.article-page > section, .editorial-sections {
+  margin-block: 2.25rem;
+}
+
+.article-page > .button, .editorial-page > .button {
+  max-width: 100%;
+  white-space: normal;
+}
+
+.article-page > .button svg, .editorial-page > .button svg {
+  flex-shrink: 0;
+}
+
+.editorial-sections {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.article-page > section > p, .editorial-sections p, .community-post-body {
+  font-size: 1.125rem;
+  line-height: 1.8;
+  color: var(--text);
+}
+
+.community-post-body {
+  margin-block: 1.75rem;
+  white-space: pre-wrap;
+}
+
+.faq-list summary, .full-faq summary {
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.full-faq details > p > a, .provider-caption a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Market data and supporting text */
+.market-table {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.market-table th, .asset-button small, .ticker-caption,
+.data-badge, .tag, .eyebrow,
+.hero-meta > .eyebrow, .hero-meta > .mono, .hero-index,
+.section-kicker .eyebrow, .section-kicker > .mono,
+.article-page > .eyebrow, .article-card > .eyebrow, .blog-reading-card > .eyebrow,
+.auth-intro .eyebrow, .workspace .section-kicker .eyebrow, .workspace-banner .eyebrow,
+.closing-cta .eyebrow, .notebook .panel-title .eyebrow,
+.news-item > .mono, .footer-bottom, .table-footer .mono {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.data-note, .quote-name, .quote-highlight .quote-name, .quote-highlight-bottom,
+.asset-button > span:last-child, .provider-caption, .notice, .form-message,
+.pricing-note, .calculation-note p, .result-breakdown span,
+.asset-unit-inputs > p, .number-input > span, .coming-soon {
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.ticker-strip {
+  overflow-x: auto;
+}
+
+.ticker-strip > a,
+.ticker-strip > a:last-child,
+.ticker-strip > a:nth-last-child(-n+3) {
+  display: flex;
+  font-size: 0.875rem;
+  flex-shrink: 0;
+}
+
+.table-scroll:focus-visible, .ticker-strip:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+
+@media (max-width: 520px) {
+  .hero-actions .button, .hero-actions .text-link {
+    min-height: 44px;
+  }
+
+  .hero-index > span:last-child, .preview-stats span, .preview-stats small,
+  .preview-chart-head, .preview-chart-head small, .preview-caption {
+    font-size: 0.75rem;
+  }
+
+  .preview-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .preview-stats > div:last-child {
+    display: none;
+  }
+
+  .hero-index {
+    gap: 0.75rem;
+  }
+
+  .hero-index > span:last-child {
+    text-align: right;
+  }
+}

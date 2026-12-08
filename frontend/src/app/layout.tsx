@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Header, Footer } from "@/components/site";
 import { FloatingHelp } from "@/components/floating-help";
 import "./globals.css";
+import "./readability.css";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://marketwise.bynevin.dev"),
   title: { default: "Marketwise — A clearer view. A wiser move.", template: "%s · Marketwise" },
