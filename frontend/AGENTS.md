@@ -24,6 +24,21 @@ frontend. Preserve its North-inspired charcoal/lilac design and original 3D hero
 - `supabase/migrations/`: review and apply to the intended project before using accounts.
 - `FEATURE_PARITY.md` records the legacy route/feature comparison. Keep it accurate.
 
+## Homepage price ticker
+
+- `src/components/price-ticker.tsx` polls `GET /api/prices` every 60 seconds.
+  Keep the polling and server cache intervals aligned through `src/lib/ticker.ts`.
+- `src/app/api/prices/route.ts` fetches USD prices and 24-hour changes for BTC,
+  ETH, SOL, BNB, and XRP from CoinGecko's server-side Simple Price endpoint.
+  Allow outbound HTTPS to `api.coingecko.com` in restricted cloud environments.
+  Keep the optional `COINGECKO_API_KEY` server-side.
+- Preserve the `live` and `demo` response modes. Omit invalid provider quotes
+  from live results, show missing changes as unavailable, and keep sample
+  results visibly labeled and uncached.
+- Run `npm test -- tests/ticker-prices.test.ts` for the provider and fallback
+  regression checks. For live verification, confirm a running instance returns
+  `mode: "live"` from `/api/prices` and the homepage shows **Live Quotes**.
+
 ## Verification and deployment
 
 Use focused regression tests for behaviour changes. Public HTTP checks do not
