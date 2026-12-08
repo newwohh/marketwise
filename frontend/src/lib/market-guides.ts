@@ -1,0 +1,58 @@
+export const marketGuides = [
+  {
+    slug: "compound-interest-with-monthly-contributions",
+    tag: "INVESTMENT SIMULATOR",
+    title: "How to calculate compound interest with monthly contributions",
+    subtitle: "Model a starting balance and monthly deposits, then see how the same savings plan behaves at positive, zero, and negative returns.",
+    minutes: 3,
+    related: { href: "/simulator", label: "Try the investment simulator" },
+    sections: [
+      ["Start with the monthly rate", "To calculate compound interest with monthly contributions, start with your opening balance, monthly deposit, time horizon, and effective annual return. Convert the annual return to its monthly equivalent: raise (1 + annual return as a decimal) to the power of 1/12, then subtract 1. At a 6% effective annual return the monthly equivalent is about 0.4868%."],
+      ["Add each deposit at the end of the month", "For each month, multiply the previous balance by (1 + monthly rate), then add the deposit. Repeat for the full time horizon. This is the calculation MarketWise uses. If your deposits go in at the beginning of each month, they get an extra month of growth or loss compared with this convention."],
+      ["Worked example with $100 a month", "Start with $1,000 and add $100 at the end of each month for one year. At 6% the model ends at $2,292.65. You put in $2,200, so $92.65 comes from modeled growth. At 0% the balance is $2,200. At −5% the same contributions end at $2,122.25. These scenarios isolate the assumed return while holding your deposits steady."],
+      ["Use results as a comparison", "Try changing one input at a time, then compare the ending balance with what you contributed. The simulator applies a constant assumed return. Real balances can vary with the timing of gains and losses, and fees, taxes, and inflation can change what you keep or what it buys."],
+    ],
+  },
+  {
+    slug: "crypto-market-cap-vs-volume",
+    tag: "CRYPTO MARKET DATA",
+    title: "Crypto market cap vs trading volume",
+    subtitle: "Learn what market cap and 24-hour trading volume measure, how to calculate them, and what to check before comparing crypto assets.",
+    minutes: 3,
+    related: { href: "/cryptocurrency", label: "Compare crypto market data" },
+    sections: [
+      ["Market cap measures the value of circulating supply", "Crypto market cap is price per token multiplied by circulating supply. At $2 per token with 50 million circulating tokens, market cap is $100 million. The calculation values the circulating supply at the quoted price. Selling a large position may move that price substantially."],
+      ["Trading volume measures activity over a period", "If the same token shows $8 million in 24-hour trading volume, the data provider recorded roughly that much trading activity across the venues it covers. Check the currency and time window before comparing volumes. A provider’s exchange coverage and rules for counting trades can change the reported figures."],
+      ["Use both figures when you compare assets", "Imagine two tokens each with a $100 million market cap. One shows $8 million in daily volume and the other $500,000. The first has higher reported turnover for that window. To judge whether either can absorb your order, check the bid–ask spread and order book depth on the venue you intend to use."],
+      ["Read today’s numbers in context", "An unusually active day can follow a listing, a price swing, or a news event. Compare several days before deciding whether the change is typical. On MarketWise, check the quote source, timestamp, and live or demo label before using market cap or volume in your research."],
+    ],
+  },
+  {
+    slug: "how-to-read-forex-quotes",
+    tag: "FOREX BASICS",
+    title: "How to read forex quotes and currency pairs",
+    subtitle: "Identify the base and quote currencies, convert amounts in either direction, and compare reference rates with the rate you can actually get.",
+    minutes: 3,
+    related: { href: "/forex", label: "Explore currency reference rates" },
+    sections: [
+      ["Read the currency pair from left to right", "In USD/JPY, USD is the base currency and JPY is the quote currency. An illustrative quote of 150.00 means one US dollar is worth 150 Japanese yen at that rate. If the quote rises to 152.00, one dollar buys more yen and the yen buys fewer dollars."],
+      ["Multiply or divide to convert", "Multiply an amount in the base currency by the quoted rate to get the amount in the quote currency. At USD/JPY 150.00, $200 converts to ¥30,000 before costs. Divide ¥30,000 by 150.00 to reverse the conversion. If you invert the pair itself, take the reciprocal: 1 ÷ 150 is about $0.00667 per yen."],
+      ["Check the spread and fees", "A tradable two-way quote shows a bid and an ask. When selling the base currency, the bid is the relevant side. When buying it, use the ask. For a transfer or travel purchase, compare the final amount the recipient gets after exchange-rate markups and fixed charges."],
+      ["Know when the rate was last updated", "MarketWise displays daily currency reference rates when its provider is available. These are useful for comparing currencies on the same basis. For a payment, ask your bank or transfer service for a current quote and check how long it remains valid."],
+    ],
+  },
+  {
+    slug: "how-to-calculate-dividend-yield",
+    tag: "STOCK RESEARCH",
+    title: "How to calculate dividend yield with examples",
+    subtitle: "Calculate a stock’s dividend yield from annual dividends per share, and learn why the percentage changes when its price moves.",
+    minutes: 3,
+    related: { href: "/stocks", label: "Explore stock and dividend research" },
+    sections: [
+      ["Divide annual dividends by the share price", "Dividend yield equals annual dividends per share divided by the current share price, multiplied by 100. If a stock pays $0.50 each quarter and trades at $50, four quarterly payments total $2 per share. That gives a 4% yield before taxes."],
+      ["Check how the annual amount was calculated", "A trailing yield uses payments from a past period, often the last 12 months. A forward yield may annualize the latest regular payment. A special one-time dividend can inflate a trailing calculation. Label the method before comparing two stocks or comparing the same stock across providers."],
+      ["A price drop can lift the percentage", "Keeping the $2 annual dividend constant, a price drop from $50 to $40 increases the calculated yield from 4% to 5%. The cash payment is unchanged in that calculation. In practice, the company can change its dividend, so review the latest announcements and check whether the provider has included a cut or suspension."],
+      ["Separate yield from eligibility and total return", "Check the declared ex-dividend date when researching eligibility for an upcoming payment. Dividend yield measures cash distributions relative to price. To understand your outcome over a holding period, also account for changes in the share price, applicable taxes, and currency conversion."],
+    ],
+  },
+];

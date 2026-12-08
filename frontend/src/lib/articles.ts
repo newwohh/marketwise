@@ -1,5 +1,18 @@
+import { marketGuides } from "./market-guides";
+
+type Article = {
+  slug: string;
+  tag: string;
+  title: string;
+  subtitle: string;
+  minutes: number;
+  sections: string[][];
+  related?: { href: string; label: string };
+};
+
 // Original educational content: no fabricated news, performance promises, or provider attribution.
-export const articles = [
+export const articles: Article[] = [
+  ...marketGuides,
   { slug: "what-is-trading", tag: "TRADING BASICS", title: "Trading starts with an exchange.", subtitle: "What trading is, and how it differs from investing.", minutes: 4, sections: [
     ["A transaction and a time horizon", "Trading is buying and selling assets such as shares, bonds, currencies, or commodities. A trader generally aims to benefit from shorter-term price movements. An investor more often focuses on the long-term value or income of a holding. Both can lose money, and the label does not make a strategy suitable for you."],
     ["A quote is not an execution", "Displayed prices are not guarantees of the price you will receive. The bid and ask, order size, market liquidity, and the type of order affect an execution. Fees, taxes, and currency conversion can change its total cost."],

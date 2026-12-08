@@ -1,7 +1,8 @@
 # Marketwise repository guide
 
 This branch is the independent Next.js/TypeScript rebuild of the original React
-frontend. Preserve its North-inspired charcoal/lilac design and original 3D hero.
+frontend. Preserve its monochrome palette and original 3D hero. Use signs or
+line styles to distinguish gains and losses.
 
 ## Commands
 
