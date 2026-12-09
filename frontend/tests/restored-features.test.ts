@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { parseHeadlines } from "../src/lib/news";
+import { describe, expect, it, vi } from "vitest";
+import { getNews, parseHeadlines } from "../src/lib/news";
 import { chartSymbol } from "../src/lib/symbols";
 import { helpAnswer } from "../src/lib/help";
 describe("publisher data safety", () => {
@@ -13,6 +13,24 @@ describe("publisher data safety", () => {
   it("rejects entity declarations and oversized feeds", () => {
     expect(parseHeadlines('<!DOCTYPE x [<!ENTITY x SYSTEM "file:///etc/passwd">]><rss/>', "Publisher")).toEqual([]);
     expect(parseHeadlines("x".repeat(1_000_001), "Publisher")).toEqual([]);
+  });
+  it("loads currency news from the Federal Reserve and keeps the newest duplicate", async () => {
+    const request = vi.fn().mockResolvedValue(new Response(`<rss><channel>
+      <item><title>Older copy</title><link>https://www.federalreserve.gov/story</link><pubDate>Mon, 07 Dec 2026 10:00:00 GMT</pubDate></item>
+      <item><title>Latest release</title><link>https://www.federalreserve.gov/story</link><pubDate>Tue, 08 Dec 2026 10:00:00 GMT</pubDate></item>
+    </channel></rss>`));
+    const news = await getNews("forex", request);
+    expect(request).toHaveBeenCalledTimes(1);
+    expect(request.mock.calls[0][0]).toBe("https://www.federalreserve.gov/feeds/press_monetary.xml");
+    expect(news.unavailable).toEqual([]);
+    expect(news.items).toEqual([{
+      title: "Latest release", source: "Federal Reserve", url: "https://www.federalreserve.gov/story",
+      published: "2026-12-08T10:00:00.000Z",
+    }]);
+  });
+  it("reports an unavailable currency feed without inventing headlines", async () => {
+    const request = vi.fn().mockResolvedValue(new Response(null, { status: 503 }));
+    expect(await getNews("forex", request)).toEqual({ items: [], unavailable: ["Federal Reserve"] });
   });
   it("leaves missing dates empty instead of inventing freshness", () => {
     expect(parseHeadlines('<rss><channel><item><title>Title</title><link>https://example.com/story</link></item></channel></rss>', "Source")[0].published).toBeNull();

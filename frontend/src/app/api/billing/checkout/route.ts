@@ -1,6 +1,6 @@
 import { getAuthenticatedUser } from "@/lib/auth";
 import { configuredPrices, createStripe, ensureCustomer, liveSubscriptions, safeBillingError, BillingError } from "@/lib/billing";
-import { trustedBillingOrigin } from "@/lib/billing-policy";
+import { matchesBillingInterval, trustedBillingOrigin } from "@/lib/billing-policy";
 import { reuseOrCreateCheckout, withCheckoutLease } from "@/lib/billing-checkout";
 export const runtime = "nodejs";
 export async function POST(request: Request) {
@@ -15,7 +15,7 @@ export async function POST(request: Request) {
     const session = await withCheckoutLease(user.id, async renew => {
       const stripe = createStripe();
       const price = await stripe.prices.retrieve(priceId);
-      if (!price.active || !price.recurring) throw new BillingError("That recurring plan is not available.");
+      if (!matchesBillingInterval(price, body.interval)) throw new BillingError("That recurring plan is not available.");
       const customer = await ensureCustomer(user);
       const state = await liveSubscriptions(user.id);
       if (state.subscriptions.some(s => ["active", "trialing", "past_due", "unpaid", "paused"].includes(s.status))) throw new BillingError("A subscription already exists. Use Manage billing to change or recover it.", 409);

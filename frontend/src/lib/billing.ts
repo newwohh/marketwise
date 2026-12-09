@@ -3,7 +3,7 @@ import "server-only";
 // webhook snapshots; stale, replayed, or reordered snapshots cannot grant Pro.
 import Stripe from "stripe";
 import { createServiceSupabase } from "@/lib/supabase-admin";
-import { subscriptionAccess, subscriptionPeriodEnd, type BillingSubscription } from "./billing-policy";
+import { matchesBillingInterval, subscriptionAccess, subscriptionPeriodEnd, type BillingSubscription } from "./billing-policy";
 
 export class BillingError extends Error {
   constructor(message: string, public status = 503) { super(message); }
@@ -71,9 +71,9 @@ export async function publicBillingPlans() {
     const id = interval === "monthly" ? process.env.STRIPE_PRICE_MONTHLY : process.env.STRIPE_PRICE_YEARLY;
     if (!id) return [];
     return [stripe.prices.retrieve(id).then(price => {
-      if (!price.active || !price.recurring || price.unit_amount === null) return null;
+      if (!price.recurring || price.unit_amount === null || !matchesBillingInterval(price, interval)) return null;
       return { interval, amount: price.unit_amount, currency: price.currency, recurringInterval: price.recurring.interval, recurringCount: price.recurring.interval_count };
-    })];
+    }).catch(() => null)];
   })).then(plans => plans.filter((p): p is NonNullable<typeof p> => !!p));
 }
 export function safeBillingError(error: unknown) {

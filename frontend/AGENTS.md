@@ -38,7 +38,7 @@ signs or line styles to distinguish gains and losses.
   results visibly labeled and uncached.
 - Run `npm test -- tests/ticker-prices.test.ts` for the provider and fallback
   regression checks. For live verification, confirm a running instance returns
-  `mode: "live"` from `/api/prices` and the homepage shows **Live Quotes**.
+  `mode: "live"` from `/api/prices` and the homepage shows **CoinGecko** and its quote timestamp.
 
 ## Verification and deployment
 

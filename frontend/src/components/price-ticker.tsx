@@ -35,7 +35,12 @@ export function PriceTicker() {
   const sample = prices.mode === "demo";
   return (
     <section className="ticker-strip" aria-label={sample ? "Sample crypto quotes" : "Crypto quotes from CoinGecko"}>
-      <span className="ticker-caption mono">{sample ? "SAMPLE" : "LIVE"}<br />QUOTES ↗</span>
+      <span className="ticker-caption mono">
+        {sample ? <>SAMPLE<br />QUOTES</> : "COINGECKO"}
+        {prices.asOf && <><br /><time dateTime={prices.asOf}>{new Intl.DateTimeFormat("en-GB", {
+          month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC",
+        }).format(new Date(prices.asOf))} UTC</time></>}
+      </span>
       {prices.quotes.map(({ id, name, symbol, price, change }) => (
         <Link key={id} href={`/cryptocurrency/chart/${symbol}`} aria-label={`Open ${name} chart`}>
           <span className="ticker-symbol">{symbol}</span>

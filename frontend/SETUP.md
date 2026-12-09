@@ -90,7 +90,18 @@ exports verify the current Stripe subscription server-side.
   the app never substitutes invented dividend payouts.
 - Technical charts: TradingView public embeds. Exchange restrictions/delays
   depend on the provider.
-- News: publisher RSS headlines and source links. No old news API keys are used.
+- News: CoinDesk for crypto, MarketWatch for equities and financial markets,
+  and Federal Reserve monetary policy releases for currency-market context.
+  These are public RSS feeds with a 15-minute cache.
+- The market workspace refreshes stock and crypto quotes every five minutes
+  while open. Forex checks hourly for new daily reference rates. The homepage
+  ticker checks every minute and shows the oldest provider timestamp in the
+  displayed batch. Provider delay, market hours and holidays can make quote
+  timestamps older than the refresh interval.
+- In a network-restricted workspace, allow the relevant provider hosts:
+  `finnhub.io`, `api.coingecko.com`, `api.frankfurter.dev`, `www.coindesk.com`,
+  `feeds.content.dowjones.io`, and `www.federalreserve.gov`. Verify the
+  deployed provider responses and timestamps independently of local checks.
 
 ## 5. Vercel and the domain
 

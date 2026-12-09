@@ -23,7 +23,10 @@ beforeEach(() => {
     return { data: null, error: new Error("Unexpected RPC") };
   });
   mocks.auth.mockResolvedValue({ user: { id: "verified-user", email: "member@example.test" }, supabase: {} });
-  mocks.customer.mockResolvedValue("cus_verified"); mocks.live.mockResolvedValue({ subscriptions: [] }); mocks.price.mockResolvedValue({ active: true, recurring: { interval: "month" } });
+  mocks.customer.mockResolvedValue("cus_verified"); mocks.live.mockResolvedValue({ subscriptions: [] }); mocks.price.mockImplementation(async (id: string) => ({
+    active: true, billing_scheme: "per_unit", unit_amount: 1000,
+    recurring: { interval: id === "price_yearly" ? "year" : "month", interval_count: 1, usage_type: "licensed" },
+  }));
   mocks.checkout.mockResolvedValue({ id: "cs_created", status: "open", url: "https://checkout.stripe.com/c/pay/test" });
   mocks.list.mockImplementation(() => ({ async *[Symbol.asyncIterator]() {} }));
   mocks.lineItems.mockResolvedValue({ data: [{ price: { id: "price_allowed" }, quantity: 1 }], has_more: false });
@@ -53,6 +56,15 @@ describe("checkout endpoint", () => {
   it("directs existing subscribers to billing instead of creating a second plan", async () => {
     mocks.live.mockResolvedValue({ subscriptions: [{ status: "past_due" }] });
     expect((await checkout(request({ interval: "monthly" }))).status).toBe(409);
+    expect(mocks.checkout).not.toHaveBeenCalled();
+  });
+  it("rejects a monthly Stripe price mapped to the yearly plan without creating a customer", async () => {
+    mocks.price.mockResolvedValueOnce({
+      active: true, billing_scheme: "per_unit", unit_amount: 1000,
+      recurring: { interval: "month", interval_count: 1, usage_type: "licensed" },
+    });
+    expect((await checkout(request({ interval: "yearly" }))).status).toBe(503);
+    expect(mocks.customer).not.toHaveBeenCalled();
     expect(mocks.checkout).not.toHaveBeenCalled();
   });
   it("does not accept arbitrary plan selectors", async () => {

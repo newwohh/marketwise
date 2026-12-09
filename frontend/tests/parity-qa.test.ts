@@ -86,15 +86,15 @@ describe("simulator resilience", () => {
 
 describe("currency provider validation", () => {
   it("does not call an empty rates response live data", async () => {
-    const request = vi.fn().mockResolvedValue(new Response(JSON.stringify({ date: "2026-11-13", rates: {} })));
+    const request = vi.fn().mockResolvedValue(new Response(JSON.stringify({ base: "USD", date: "2026-11-13", rates: {} })));
     expect((await getMarkets("forex", request)).mode).toBe("demo");
   });
   it.each(["2026-99-99", "2026-02-31", "2025-02-29"])("rejects the invalid calendar date %s", async date => {
-    const request = vi.fn().mockResolvedValue(new Response(JSON.stringify({ date, rates: { EUR: .9 } })));
+    const request = vi.fn().mockResolvedValue(new Response(JSON.stringify({ base: "USD", date, rates: { EUR: .9 } })));
     expect((await getMarkets("forex", request)).mode).toBe("demo");
   });
   it("keeps leap-day reference data valid", async () => {
-    const request = vi.fn().mockResolvedValue(new Response(JSON.stringify({ date: "2024-02-29", rates: { EUR: .9 } })));
+    const request = vi.fn().mockResolvedValue(new Response(JSON.stringify({ base: "USD", date: "2024-02-29", rates: { EUR: .9 } })));
     const data = await getMarkets("forex", request);
     expect(data.mode).toBe("live");
     expect(data.asOf).toBe("2024-02-29T00:00:00Z");

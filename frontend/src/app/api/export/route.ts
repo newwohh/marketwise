@@ -12,7 +12,8 @@ export async function GET(request: Request) {
     if (!user) return Response.json({ error: "Sign in to export your market data." }, { status: 401 });
     await requirePro(user.id);
     const data = await getMarkets(market);
-    const header = ["symbol", "name", "price", "change_24h_percent", "market_cap", "volume", "source", "mode", "as_of"];
+    const changeColumn = market === "stocks" && data.mode === "live" ? "change_since_previous_close_percent" : "change_24h_percent";
+    const header = ["symbol", "name", "price", changeColumn, "market_cap", "volume", "source", "mode", "as_of"];
     const rows = data.quotes.map(q => [q.symbol, q.name, q.price, q.change, q.marketCap, q.volume, data.source, data.mode, data.asOf]);
     const csv = [header, ...rows].map(row => row.map(csvCell).join(",")).join("\r\n");
     return new Response(csv, { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="marketwise-${market}.csv"`, "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" } });

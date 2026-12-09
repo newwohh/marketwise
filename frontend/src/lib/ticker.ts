@@ -6,10 +6,12 @@ export type TickerQuote = Pick<Quote, "id" | "name" | "symbol" | "price" | "chan
 export type TickerPrices = {
   mode: "live" | "demo";
   quotes: TickerQuote[];
+  asOf: string | null;
 };
 
 export const sampleTicker: TickerPrices = {
   mode: "demo",
+  asOf: null,
   quotes: demoQuotes.crypto.slice(0, 5).map(({ id, name, symbol, price, change }) => ({
     id, name, symbol, price, change,
   })),

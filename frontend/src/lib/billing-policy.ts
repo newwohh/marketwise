@@ -8,6 +8,21 @@ export type BillingSubscription = {
   items: { data: { price: { id: string }; current_period_end?: number }[] };
 };
 
+export function matchesBillingInterval(
+  price: {
+    active: boolean;
+    unit_amount: number | null;
+    billing_scheme: string;
+    recurring: { interval: string; interval_count: number; usage_type: string } | null;
+  },
+  interval: "monthly" | "yearly",
+) {
+  return price.active && price.billing_scheme === "per_unit" &&
+    price.unit_amount !== null && price.unit_amount > 0 &&
+    price.recurring?.interval === (interval === "monthly" ? "month" : "year") &&
+    price.recurring.interval_count === 1 && price.recurring.usage_type === "licensed";
+}
+
 export function subscriptionAccess(subscription: BillingSubscription, prices: string[], now = Date.now()) {
   if (!["active", "trialing"].includes(subscription.status)) return false;
   return subscription.items.data.some(item => prices.includes(item.price.id) &&
